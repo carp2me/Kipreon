@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
-val verName = "0.1.0.0-alpha.1.0"
+val verName = "0.1.0.0-alpha.2.0"
 
 base{
     archivesName = "kipreon-v${verName}"
@@ -96,6 +96,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("androidx.compose.runtime:runtime")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation(libs.androidx.webkit)
     implementation(libs.material)
     testImplementation(libs.junit)
