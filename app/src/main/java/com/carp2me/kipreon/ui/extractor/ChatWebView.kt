@@ -9,6 +9,9 @@ import android.view.ViewGroup
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -28,7 +31,7 @@ fun ChatWebView(
     val currentOnPageFinished by rememberUpdatedState(onPageFinished)
 
     AndroidView(
-        modifier = modifier,
+        modifier = modifier.fillMaxHeight().fillMaxWidth(),
         factory = { ctx ->
             WebView(ctx).apply {
                 if(Build.MANUFACTURER.equals("Xiaomi", ignoreCase = true)) {
@@ -43,6 +46,11 @@ fun ChatWebView(
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.userAgentString = settings.userAgentString.replace("; wv", "")
+                settings.useWideViewPort = true
+                settings.loadWithOverviewMode = true
+                settings.setSupportZoom(true)
+                settings.builtInZoomControls = true
+                settings.displayZoomControls = false
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     settings.forceDark = WebSettings.FORCE_DARK_AUTO

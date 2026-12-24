@@ -16,10 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import com.carp2me.kipreon.data.appinfo.rememberAppVersion
 
 @Composable
 fun KipreonTopBar(modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
+    val appVersion = rememberAppVersion()
 
     Column (modifier = modifier.fillMaxWidth()) {
         Row(
@@ -28,7 +30,7 @@ fun KipreonTopBar(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Kipreon",
+                text = "Kipreon \n(v${appVersion.versionName})",
                 style = MaterialTheme.typography.titleMedium
             )
 

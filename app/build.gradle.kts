@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
-val verName = "0.1.0.0-alpha.2.0"
+val verName = "0.1.0.0-alpha.3.0"
 
 base{
     archivesName = "kipreon-v${verName}"
@@ -19,6 +19,9 @@ android {
     namespace = "com.carp2me.kipreon"
     compileSdk {
         version = release(37)
+    }
+    buildFeatures {
+        compose = true
     }
 
     defaultConfig {
@@ -53,8 +56,8 @@ android {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
-            //isMinifyEnabled = true
-            //isShrinkResources = true
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
 
         debug {
@@ -67,9 +70,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-    }
-    buildFeatures {
-        compose = true
     }
 }
 
@@ -89,6 +89,7 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
@@ -97,6 +98,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("androidx.compose.runtime:runtime")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.webkit)
     implementation(libs.material)
     testImplementation(libs.junit)
