@@ -15,7 +15,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val _uiState = MutableStateFlow(
         SettingsUiState(
             showVersionCode = prefs.getBoolean("show_version_code", false),
-            showWebViewTab = prefs.getBoolean("show_webview_tab", true)
+            showWebViewTab = prefs.getBoolean("show_webview_tab", true),
+            languageTag = prefs.getString("language_tag", "") ?: ""
         )
     )
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
@@ -28,5 +29,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun toggleShowWebViewTab(enabled: Boolean) {
         prefs.edit { putBoolean("show_webview_tab", enabled) }
         _uiState.update { it.copy(showWebViewTab = enabled) }
+    }
+
+    fun setLanguage(tag: String) {
+        prefs.edit { putString("language_tag", tag) }
+        _uiState.update { it.copy(languageTag = tag) }
     }
 }

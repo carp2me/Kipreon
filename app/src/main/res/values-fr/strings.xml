@@ -1,0 +1,46 @@
+<resources>
+
+
+    <!-- Navigation -->
+    <string name="tab_extract">Extraire</string>
+    <string name="tab_browser">Navigateur</string>
+    <string name="tab_settings">Paramètres</string>
+    <string name="tab_about">À propos</string>
+
+    <!-- Écran d'extraction -->
+    <string name="url_label">Lien de la discussion</string>
+    <string name="btn_load">Charger</string>
+    <string name="btn_extract">Extraire le texte</string>
+    <string name="extracted_placeholder">Le texte extrait apparaîtra ici…</string>
+    <string name="btn_copy">Copier le texte</string>
+    <string name="btn_save_txt">Enregistrer en TXT</string>
+    <string name="empty_result">Vide</string>
+
+    <!-- Dialogue d'enregistrement -->
+    <string name="save_dialog_title">Enregistrer le fichier</string>
+    <string name="save_dialog_message">Voulez-vous enregistrer le fichier dans le dossier Téléchargements ou choisir un autre dossier ?</string>
+    <string name="save_in_downloads">Dossier Téléchargements</string>
+    <string name="save_in_other_folder">Autre dossier</string>
+    <string name="toast_saved">Fichier enregistré</string>
+    <string name="toast_saved_downloads">Enregistré dans Téléchargements : %1$s</string>
+    <string name="toast_save_error">Erreur d’enregistrement</string>
+    <string name="toast_copied">Copié dans le presse-papiers</string>
+
+    <!-- Paramètres -->
+
+    <string name="toast_failed_create_file">Impossible de créer un fichier dans le dossier Téléchargements</string>
+    <string name="toast_failed_open_stream">Impossible d\'ouvrir le flux en écriture</string>
+    <string name="toast_failed_open_seected_file">Impossible d\'ouvrir le fichier sélectionné</string>
+    <string name="language">Langue</string>
+    <string name="lang_system">Par défaut du système</string>
+    <string name="setting_show_version_code">Afficher le code de version</string>
+    <string name="setting_show_version_code_desc">Afficher le versionCode dans la section À propos</string>
+    <string name="setting_show_webview">Afficher WebView</string>
+    <string name="setting_show_webview_desc">Afficher l’onglet Navigateur dans la barre inférieure</string>
+
+    <!-- À propos -->
+    <string name="version_format">Version %1$s</string>
+    <string name="version_code_format">Version %1$s (%2$d)</string>
+    <string name="btn_github">GitHub</string>
+    <string name="btn_telegram">Telegram</string>
+</resources>

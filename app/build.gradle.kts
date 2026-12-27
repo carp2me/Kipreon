@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
-val verName = "0.1.0.0-alpha.3.0"
+val verName = "0.1.0.0-beta.1.0"
 
 base{
     archivesName = "kipreon-v${verName}"
@@ -58,6 +58,10 @@ android {
             }
             isMinifyEnabled = true
             isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
 
         debug {

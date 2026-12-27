@@ -1,3 +1,45 @@
 <resources>
-    <string name="app_name">Kipreon</string>
+    <string name="app_name" translatable="false">Kipreon</string>
+
+    <!-- Navigation -->
+    <string name="tab_extract">Extract</string>
+    <string name="tab_browser">Browser</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_about">About</string>
+
+    <!-- Extractor Screen -->
+    <string name="url_label">Chat link</string>
+    <string name="btn_load">Load</string>
+    <string name="btn_extract">Extract text</string>
+    <string name="extracted_placeholder">Extracted text will appear here…</string>
+    <string name="btn_copy">Copy text</string>
+    <string name="btn_save_txt">Save as TXT</string>
+    <string name="empty_result">Empty</string>
+
+    <!-- Save Dialog & Toasts -->
+    <string name="save_dialog_title">Save file</string>
+    <string name="save_dialog_message">Do you want to save the file in the Download folder or choose another folder?</string>
+    <string name="save_in_downloads">Download folder</string>
+    <string name="save_in_other_folder">Other folder</string>
+    <string name="toast_saved">File saved</string>
+    <string name="toast_saved_downloads">Saved to Downloads: %1$s</string>
+    <string name="toast_save_error">Save error</string>
+    <string name="toast_copied">Copied to clipboard</string>
+    <string name="toast_failed_create_file">Failed to create a file in Downloads</string>
+    <string name="toast_failed_open_stream">Failed to open stream for writing</string>
+    <string name="toast_failed_open_seected_file">Could not open the selected file</string>
+
+    <!-- Settings Screen -->
+    <string name="language">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="setting_show_version_code">Show version code</string>
+    <string name="setting_show_version_code_desc">Display versionCode in the About section</string>
+    <string name="setting_show_webview">Show WebView</string>
+    <string name="setting_show_webview_desc">Show the Browser tab in the bottom bar</string>
+
+    <!-- About Screen -->
+    <string name="version_format">Version %1$s</string>
+    <string name="version_code_format">Version %1$s (%2$d)</string>
+    <string name="btn_github">GitHub</string>
+    <string name="btn_telegram">Telegram</string>
 </resources>

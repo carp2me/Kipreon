@@ -1,3 +1,3 @@
 <resources>
-    <string name="app_name">Kipreon (debug)</string>
+    <string name="app_name" translatable="false">Kipreon (debug)</string>
 </resources>

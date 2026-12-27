@@ -14,7 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.carp2me.kipreon.R
 import com.carp2me.kipreon.data.appinfo.rememberAppVersion
 
 @Composable
@@ -23,10 +25,11 @@ fun AboutScreen(showVersionCode: Boolean) {
     val appVersion = rememberAppVersion()
 
     val versionText = if (showVersionCode) {
-        "Версия ${appVersion.versionName} (${appVersion.versionCode})"
+        stringResource(R.string.version_code_format, appVersion.versionName, appVersion.versionCode)
     } else {
-        "Версия ${appVersion.versionName}"
+        stringResource(R.string.version_format, appVersion.versionName)
     }
+
 
     Column(
         modifier = Modifier
@@ -48,10 +51,10 @@ fun AboutScreen(showVersionCode: Boolean) {
         Spacer(modifier = Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { uriHandler.openUri("https://github.com/carp2me/Kipreon") }) {
-                Text("GitHub")
+                Text(stringResource(R.string.btn_telegram))
             }
             OutlinedButton(onClick = { uriHandler.openUri("https://t.me/carp2me_channel") }) {
-                Text("Telegram")
+                Text(stringResource(R.string.btn_github))
             }
         }
     }

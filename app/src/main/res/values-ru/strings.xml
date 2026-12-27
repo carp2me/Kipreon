@@ -1,0 +1,44 @@
+<resources>
+
+    <!-- Навигация -->
+    <string name="tab_extract">Извлечь</string>
+    <string name="tab_browser">Браузер</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="tab_about">О приложении</string>
+
+    <!-- Экран извлечения -->
+    <string name="url_label">Ссылка на чат</string>
+    <string name="btn_load">Загрузить</string>
+    <string name="btn_extract">Извлечь текст</string>
+    <string name="extracted_placeholder">Извлечённый текст будет здесь…</string>
+    <string name="btn_copy">Скопировать текст</string>
+    <string name="btn_save_txt">Сохранить как TXT</string>
+    <string name="empty_result">Пусто</string>
+
+    <!-- Диалог сохранения и уведомления -->
+    <string name="save_dialog_title">Сохранить файл</string>
+    <string name="save_dialog_message">Сохранить файл в папке Загрузки или в другую папку?</string>
+    <string name="save_in_downloads">Папка Загрузки</string>
+    <string name="save_in_other_folder">Другая папка</string>
+    <string name="toast_saved">Файл сохранён</string>
+    <string name="toast_saved_downloads">Сохранено в Загрузки: %1$s</string>
+    <string name="toast_save_error">Ошибка сохранения</string>
+    <string name="toast_copied">Скопировано в буфер обмена</string>
+
+    <!-- Настройки -->
+    <string name="toast_failed_create_file">Не удалось создать файл в папке Загрузки</string>
+    <string name="toast_failed_open_stream">Не удалось открыть поток для записи</string>
+    <string name="toast_failed_open_seected_file">Не удалось открыть выбранный файл</string>
+    <string name="language">Язык</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="setting_show_version_code">Показать код версии</string>
+    <string name="setting_show_version_code_desc">Отображать versionCode в разделе «О приложении»</string>
+    <string name="setting_show_webview">Показать WebView</string>
+    <string name="setting_show_webview_desc">Отображать вкладку браузера в нижнем меню</string>
+
+    <!-- О приложении -->
+    <string name="version_format">Версия (%1$s)</string>
+    <string name="version_code_format">Версия %1$s (%2$d)</string>
+    <string name="btn_github">ГитХаб</string>
+    <string name="btn_telegram">Телеграм</string>
+</resources>

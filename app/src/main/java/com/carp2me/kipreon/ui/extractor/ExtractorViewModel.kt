@@ -1,6 +1,9 @@
 package com.carp2me.kipreon.ui.extractor
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
+import com.carp2me.kipreon.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,15 +26,15 @@ class ExtractorViewModel : ViewModel() {
         _uiState.update { it.copy(isExtractEnabled = true) }
     }
 
-    fun onRawJsResult(rawResult: String?) {
-        val decoded = decodeJsString(rawResult)
+    fun onRawJsResult(rawResult: String?, errmsg: String?) {
+        val decoded = decodeJsString(rawResult, errmsg)
         _uiState.update { it.copy(extractedText = decoded) }
     }
 
-    private fun decodeJsString(rawResult: String?): String {
-        if (rawResult.isNullOrBlank() || rawResult == "null") return "Пусто"
+    private fun decodeJsString(rawResult: String?, errmsg: String?): String {
+        if (rawResult.isNullOrBlank() || rawResult == "null") return errmsg ?: ""
         return runCatching {
-            (JSONTokener(rawResult).nextValue() as? String) ?: "Пусто"
+            (JSONTokener(rawResult).nextValue() as? String) ?: errmsg ?: ""
         }.getOrDefault(rawResult)
     }
 }

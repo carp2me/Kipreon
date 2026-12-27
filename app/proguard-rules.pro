@@ -1,0 +1,3 @@
+-keep class kotlin.collections.** { *; }
+-keepclassmembers class kotlin.collections.** { *; }
+-dontwarn kotlin.collections.**

@@ -10,7 +10,6 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,10 +24,12 @@ fun ChatWebView(
     onWebViewReady: (WebView) -> Unit,
     onPageStarted: () -> Unit,
     onPageFinished: () -> Unit,
+    onCanGoBackChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val currentOnPageStarted by rememberUpdatedState(onPageStarted)
     val currentOnPageFinished by rememberUpdatedState(onPageFinished)
+    val currentOnCanGoBackChanged by rememberUpdatedState(onCanGoBackChanged)
 
     AndroidView(
         modifier = modifier.fillMaxHeight().fillMaxWidth(),
@@ -72,6 +73,12 @@ fun ChatWebView(
                         super.onPageFinished(view, url)
                         currentOnPageFinished()
                     }
+
+                    override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+                        super.doUpdateVisitedHistory(view, url, isReload)
+                        onCanGoBackChanged(view?.canGoBack() == true)
+                    }
+
                 }
 
                 onWebViewReady(this)
