@@ -1,5 +1,4 @@
 <resources>
-
     <!-- Навигация -->
     <string name="tab_extract">Извлечь</string>
     <string name="tab_browser">Браузер</string>
@@ -10,6 +9,7 @@
     <string name="url_label">Ссылка на чат</string>
     <string name="btn_load">Загрузить</string>
     <string name="btn_extract">Извлечь текст</string>
+    <string name="btn_clear_deepseek_extract">Извлечь очищенный текст чата</string>
     <string name="extracted_placeholder">Извлечённый текст будет здесь…</string>
     <string name="btn_copy">Скопировать текст</string>
     <string name="btn_save_txt">Сохранить как TXT</string>
@@ -17,28 +17,42 @@
 
     <!-- Диалог сохранения и уведомления -->
     <string name="save_dialog_title">Сохранить файл</string>
-    <string name="save_dialog_message">Сохранить файл в папке Загрузки или в другую папку?</string>
+    <string name="save_dialog_message">Сохранить файл в папке Загрузки или выбрать другую папку?</string>
+    <string name="dont_ask_again">Больше не спрашивать</string>
     <string name="save_in_downloads">Папка Загрузки</string>
     <string name="save_in_other_folder">Другая папка</string>
     <string name="toast_saved">Файл сохранён</string>
     <string name="toast_saved_downloads">Сохранено в Загрузки: %1$s</string>
     <string name="toast_save_error">Ошибка сохранения</string>
     <string name="toast_copied">Скопировано в буфер обмена</string>
-
-    <!-- Настройки -->
     <string name="toast_failed_create_file">Не удалось создать файл в папке Загрузки</string>
     <string name="toast_failed_open_stream">Не удалось открыть поток для записи</string>
     <string name="toast_failed_open_seected_file">Не удалось открыть выбранный файл</string>
+
+    <!-- Настройки -->
     <string name="language">Язык</string>
     <string name="lang_system">Как в системе</string>
+    <string name="preferred_folder">Предпочитаемая папка</string>
+    <string name="ask_every_time">Спрашивать каждый раз</string>
+    <string name="downloads_preffered">Предпочитать папку Загрузки</string>
+    <string name="other_preffered">Предпочитать выбор другой папки</string>
     <string name="setting_show_version_code">Показать код версии</string>
     <string name="setting_show_version_code_desc">Отображать versionCode в разделе «О приложении»</string>
     <string name="setting_show_webview">Показать WebView</string>
     <string name="setting_show_webview_desc">Отображать вкладку браузера в нижнем меню</string>
 
+    <!-- Экспериментальные настройки и кэш -->
+    <string name="experimental_settings">Экспериментальные настройки</string>
+    <string name="setting_chat_extract">Извлекать чистый текст</string>
+    <string name="setting_chat_extract_desc">Извлекать чистый текст со страниц chat.deepseek.com</string>
+    <string name="setting_clear_cache">Очистка кэша приложения</string>
+    <string name="setting_clear_cache_desc">Очистить кэш WebView (может сбросить активные сессии)</string>
+    <string name="clear_cache_alert_title">Очистка кэша</string>
+    <string name="clear_cache_alert">Вы хотите очистить весь кэш этого приложения?</string>
+    <string name="clear_cache_confirm">Очистить весь кэш</string>
+    <string name="toast_cache_cleared">Кэш очищен</string>
+
     <!-- О приложении -->
-    <string name="version_format">Версия (%1$s)</string>
+    <string name="version_format">Версия %1$s</string>
     <string name="version_code_format">Версия %1$s (%2$d)</string>
-    <string name="btn_github">ГитХаб</string>
-    <string name="btn_telegram">Телеграм</string>
 </resources>

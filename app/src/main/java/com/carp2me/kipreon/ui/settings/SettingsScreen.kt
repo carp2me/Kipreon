@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ListItem
@@ -25,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.carp2me.kipreon.R
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.TextButton
 
 @Composable
@@ -32,12 +34,18 @@ fun SettingsScreen(
     state: SettingsUiState,
     onToggleVersionCode: (Boolean) -> Unit,
     onToggleWebViewTab: (Boolean) -> Unit,
-    onLanguageSelected: (String) -> Unit
+    onLanguageSelected: (String) -> Unit,
+    onFolderSelected: (String) -> Unit,
+    onToggleChatExtract: (Boolean) -> Unit,
+    onClearCacheClick: () -> Unit
 ) {
 
     val context = LocalContext.current
     var showLanguageDialog by remember { mutableStateOf(false) }
+    var showSetPreferredFolderDialog by remember { mutableStateOf(false) }
+    var showClearCacheAlert by remember { mutableStateOf(false) }
     val currentLanguage = AppLanguage.entries.find { it.tag == state.languageTag } ?: AppLanguage.System
+    val currentLocation = SaveLocationMode.entries.find { it.key == state.saveLocationMode } ?: SaveLocationMode.AskEveryTime
 
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
@@ -50,6 +58,12 @@ fun SettingsScreen(
             headlineContent = { Text(stringResource(R.string.language)) },
             supportingContent = { Text(currentLanguage.getDisplayName(context)) },
             modifier = Modifier.clickable { showLanguageDialog = true }
+        )
+
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.preferred_folder)) },
+            supportingContent = { Text(currentLocation.getDisplayName(context)) },
+            modifier = Modifier.clickable { showSetPreferredFolderDialog = true }
         )
 
         ListItem(
@@ -74,6 +88,59 @@ fun SettingsScreen(
                 )
             },
             modifier = Modifier.clickable { onToggleWebViewTab(!state.showWebViewTab) }
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            HorizontalDivider(modifier = Modifier.weight(1f))
+            Text(
+                text = stringResource(R.string.experimental_settings),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 12.dp)
+            )
+            HorizontalDivider(modifier = Modifier.weight(1f))
+        }
+
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.setting_chat_extract)) },
+            supportingContent = { Text(stringResource(R.string.setting_chat_extract_desc)) },
+            trailingContent = {
+                Switch(
+                    checked = state.enableChatExtractExperimental,
+                    onCheckedChange = onToggleChatExtract
+                )
+            },
+            modifier = Modifier.clickable { onToggleChatExtract(!state.enableChatExtractExperimental) }
+        )
+
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.setting_clear_cache)) },
+            supportingContent = { Text(stringResource(R.string.setting_clear_cache_desc)) },
+            modifier = Modifier.clickable { showClearCacheAlert = true }
+        )
+    }
+    
+    if(showClearCacheAlert){
+        AlertDialog(
+            onDismissRequest = {showClearCacheAlert = false},
+            title = {Text(stringResource(R.string.clear_cache_alert_title)) },
+            text = {Text(stringResource(R.string.clear_cache_alert))},
+            confirmButton = {
+                TextButton(onClick = { onClearCacheClick(); showClearCacheAlert = false } ) {
+                    Text(stringResource(R.string.clear_cache_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {showClearCacheAlert=false}) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
         )
     }
 
@@ -108,11 +175,51 @@ fun SettingsScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
+                TextButton(onClick = { showLanguageDialog = false}) {
                     Text(stringResource(android.R.string.cancel))
                 }
             }
         )
     }
+
+    if (showSetPreferredFolderDialog) {
+        AlertDialog(
+            onDismissRequest = { showSetPreferredFolderDialog = false },
+            title = { Text(stringResource(R.string.preferred_folder)) },
+            text = {
+                Column {
+                    SaveLocationMode.entries.forEach { location ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    showSetPreferredFolderDialog = false
+                                    onFolderSelected(location.key)
+                                }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = (location == currentLocation),
+                                onClick = null
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = location.getDisplayName(context),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showSetPreferredFolderDialog = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
+        )
+    }
+
+
 }
 

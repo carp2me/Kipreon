@@ -2,7 +2,6 @@ package com.carp2me.kipreon.ui.theme
 
 import android.annotation.SuppressLint
 import android.content.res.Configuration
-import android.content.res.Resources
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.Composable

@@ -50,10 +50,10 @@ fun AboutScreen(showVersionCode: Boolean) {
         )
         Spacer(modifier = Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = { uriHandler.openUri("https://github.com/carp2me/Kipreon") }) {
+            OutlinedButton(onClick = { uriHandler.openUri("https://t.me/carp2me_channel") }) {
                 Text(stringResource(R.string.btn_telegram))
             }
-            OutlinedButton(onClick = { uriHandler.openUri("https://t.me/carp2me_channel") }) {
+            OutlinedButton(onClick = { uriHandler.openUri("https://github.com/carp2me/Kipreon") }) {
                 Text(stringResource(R.string.btn_github))
             }
         }

@@ -1,6 +1,4 @@
 <resources>
-
-
     <!-- Navigation -->
     <string name="tab_extract">Extraire</string>
     <string name="tab_browser">Navigateur</string>
@@ -11,36 +9,50 @@
     <string name="url_label">Lien de la discussion</string>
     <string name="btn_load">Charger</string>
     <string name="btn_extract">Extraire le texte</string>
+    <string name="btn_clear_deepseek_extract">Extraire le texte propre de la discussion</string>
     <string name="extracted_placeholder">Le texte extrait apparaîtra ici…</string>
     <string name="btn_copy">Copier le texte</string>
     <string name="btn_save_txt">Enregistrer en TXT</string>
     <string name="empty_result">Vide</string>
 
-    <!-- Dialogue d'enregistrement -->
+    <!-- Dialogue d'enregistrement et notifications -->
     <string name="save_dialog_title">Enregistrer le fichier</string>
     <string name="save_dialog_message">Voulez-vous enregistrer le fichier dans le dossier Téléchargements ou choisir un autre dossier ?</string>
+    <string name="dont_ask_again">Ne plus demander</string>
     <string name="save_in_downloads">Dossier Téléchargements</string>
     <string name="save_in_other_folder">Autre dossier</string>
     <string name="toast_saved">Fichier enregistré</string>
     <string name="toast_saved_downloads">Enregistré dans Téléchargements : %1$s</string>
     <string name="toast_save_error">Erreur d’enregistrement</string>
     <string name="toast_copied">Copié dans le presse-papiers</string>
-
-    <!-- Paramètres -->
-
     <string name="toast_failed_create_file">Impossible de créer un fichier dans le dossier Téléchargements</string>
     <string name="toast_failed_open_stream">Impossible d\'ouvrir le flux en écriture</string>
     <string name="toast_failed_open_seected_file">Impossible d\'ouvrir le fichier sélectionné</string>
+
+    <!-- Paramètres -->
     <string name="language">Langue</string>
     <string name="lang_system">Par défaut du système</string>
+    <string name="preferred_folder">Dossier préféré</string>
+    <string name="ask_every_time">Demander à chaque fois</string>
+    <string name="downloads_preffered">Préférer le dossier Téléchargements</string>
+    <string name="other_preffered">Préférer un autre dossier</string>
     <string name="setting_show_version_code">Afficher le code de version</string>
     <string name="setting_show_version_code_desc">Afficher le versionCode dans la section À propos</string>
     <string name="setting_show_webview">Afficher WebView</string>
     <string name="setting_show_webview_desc">Afficher l’onglet Navigateur dans la barre inférieure</string>
 
+    <!-- Paramètres expérimentaux et cache -->
+    <string name="experimental_settings">Paramètres expérimentaux</string>
+    <string name="setting_chat_extract">Extraire le texte propre</string>
+    <string name="setting_chat_extract_desc">Extraire le texte propre depuis les pages chat.deepseek.com</string>
+    <string name="setting_clear_cache">Vider le cache de l’application</string>
+    <string name="setting_clear_cache_desc">Vider le cache WebView (peut réinitialiser les sessions actives)</string>
+    <string name="clear_cache_alert_title">Vider le cache</string>
+    <string name="clear_cache_alert">Voulez-vous vider tout le cache de cette application ?</string>
+    <string name="clear_cache_confirm">Vider tout le cache</string>
+    <string name="toast_cache_cleared">Cache vidé</string>
+
     <!-- À propos -->
     <string name="version_format">Version %1$s</string>
     <string name="version_code_format">Version %1$s (%2$d)</string>
-    <string name="btn_github">GitHub</string>
-    <string name="btn_telegram">Telegram</string>
 </resources>

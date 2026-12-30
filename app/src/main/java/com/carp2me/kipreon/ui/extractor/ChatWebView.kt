@@ -6,6 +6,9 @@ import android.graphics.Color
 import android.os.Build
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -23,12 +26,14 @@ import androidx.webkit.WebSettingsCompat
 fun ChatWebView(
     onWebViewReady: (WebView) -> Unit,
     onPageStarted: () -> Unit,
-    onPageFinished: () -> Unit,
+    onPageFinished: (String?) -> Unit,
     onCanGoBackChanged: (Boolean) -> Unit,
+    onLoadError: (PageLoadStatus) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val currentOnPageStarted by rememberUpdatedState(onPageStarted)
     val currentOnPageFinished by rememberUpdatedState(onPageFinished)
+    val currentOnLoadError by rememberUpdatedState(onLoadError)
     val currentOnCanGoBackChanged by rememberUpdatedState(onCanGoBackChanged)
 
     AndroidView(
@@ -64,14 +69,47 @@ fun ChatWebView(
 
                 webViewClient = @SuppressLint("MissingOnRenderProcessGone")
                 object : WebViewClient() {
+                    private var hasError = false
+
                     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                         super.onPageStarted(view, url, favicon)
+                        if (url == null || url == "about:blank") return
+                        hasError = false
                         currentOnPageStarted()
+                        currentOnCanGoBackChanged(view?.canGoBack() == true)
+                    }
+
+                    override fun onReceivedError(
+                        view: WebView?,
+                        request: WebResourceRequest?,
+                        error: WebResourceError?
+                    ) {
+                        super.onReceivedError(view, request, error)
+                        if (request?.isForMainFrame == true) {
+                            hasError = true
+                            currentOnLoadError(PageLoadStatus.NetworkError)
+                        }
+                    }
+
+                    override fun onReceivedHttpError(
+                        view: WebView?,
+                        request: WebResourceRequest?,
+                        errorResponse: WebResourceResponse?
+                    ) {
+                        super.onReceivedHttpError(view, request, errorResponse)
+                        if (request?.isForMainFrame == true && (errorResponse?.statusCode ?: 200) >= 400) {
+                            hasError = true
+                            currentOnLoadError(PageLoadStatus.NetworkError)
+                        }
                     }
 
                     override fun onPageFinished(view: WebView?, url: String?) {
                         super.onPageFinished(view, url)
-                        currentOnPageFinished()
+                        if (url == null || url == "about:blank") return
+                        if (!hasError && (view?.progress ?: 0) >= 100) {
+                            currentOnPageFinished(url)
+                        }
+                        currentOnCanGoBackChanged(view?.canGoBack() == true)
                     }
 
                     override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {

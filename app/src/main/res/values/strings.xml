@@ -11,6 +11,7 @@
     <string name="url_label">Chat link</string>
     <string name="btn_load">Load</string>
     <string name="btn_extract">Extract text</string>
+    <string name="btn_clear_deepseek_extract">Extract clean chat text</string>
     <string name="extracted_placeholder">Extracted text will appear here…</string>
     <string name="btn_copy">Copy text</string>
     <string name="btn_save_txt">Save as TXT</string>
@@ -18,8 +19,9 @@
 
     <!-- Save Dialog & Toasts -->
     <string name="save_dialog_title">Save file</string>
-    <string name="save_dialog_message">Do you want to save the file in the Download folder or choose another folder?</string>
-    <string name="save_in_downloads">Download folder</string>
+    <string name="save_dialog_message">Do you want to save the file in the Downloads folder or choose another folder?</string>
+    <string name="dont_ask_again">Don\'t ask again</string>
+    <string name="save_in_downloads">Downloads folder</string>
     <string name="save_in_other_folder">Other folder</string>
     <string name="toast_saved">File saved</string>
     <string name="toast_saved_downloads">Saved to Downloads: %1$s</string>
@@ -32,14 +34,29 @@
     <!-- Settings Screen -->
     <string name="language">Language</string>
     <string name="lang_system">System default</string>
+    <string name="preferred_folder">Preferred folder</string>
+    <string name="ask_every_time">Ask every time</string>
+    <string name="downloads_preffered">Downloads folder preferred</string>
+    <string name="other_preffered">Other folder preferred</string>
     <string name="setting_show_version_code">Show version code</string>
     <string name="setting_show_version_code_desc">Display versionCode in the About section</string>
     <string name="setting_show_webview">Show WebView</string>
     <string name="setting_show_webview_desc">Show the Browser tab in the bottom bar</string>
 
+    <!-- Experimental Settings & Cache -->
+    <string name="experimental_settings">Experimental settings</string>
+    <string name="setting_chat_extract">Extract clean text</string>
+    <string name="setting_chat_extract_desc">Extract clean text from chat.deepseek.com pages</string>
+    <string name="setting_clear_cache">Clear app cache</string>
+    <string name="setting_clear_cache_desc">Clear WebView cache (may reset active sessions)</string>
+    <string name="clear_cache_alert_title">Clear cache</string>
+    <string name="clear_cache_alert">Do you want to clear all cache of this app?</string>
+    <string name="clear_cache_confirm">Clear all cache</string>
+    <string name="toast_cache_cleared">Cache cleared</string>
+
     <!-- About Screen -->
     <string name="version_format">Version %1$s</string>
     <string name="version_code_format">Version %1$s (%2$d)</string>
-    <string name="btn_github">GitHub</string>
-    <string name="btn_telegram">Telegram</string>
+    <string name="btn_github" translatable="false">GitHub</string>
+    <string name="btn_telegram" translatable="false">Telegram</string>
 </resources>

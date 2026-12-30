@@ -16,7 +16,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         SettingsUiState(
             showVersionCode = prefs.getBoolean("show_version_code", false),
             showWebViewTab = prefs.getBoolean("show_webview_tab", true),
-            languageTag = prefs.getString("language_tag", "") ?: ""
+            languageTag = prefs.getString("language_tag", "") ?: "",
+            saveLocationMode = prefs.getString("save_location_mode", "ask") ?: "ask",
+            enableChatExtractExperimental = prefs.getBoolean("enable_chat_extract_experimental", false)
         )
     )
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
@@ -31,8 +33,18 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         _uiState.update { it.copy(showWebViewTab = enabled) }
     }
 
+    fun toggleEnableChatExtractExperimental(enabled: Boolean){
+        prefs.edit { putBoolean("enable_chat_extract_experimental", enabled) }
+        _uiState.update { it.copy(enableChatExtractExperimental = enabled) }
+    }
+
     fun setLanguage(tag: String) {
         prefs.edit { putString("language_tag", tag) }
         _uiState.update { it.copy(languageTag = tag) }
+    }
+
+    fun setSaveLocationMode(key: String) {
+        prefs.edit { putString("save_location_mode", key) }
+        _uiState.update { it.copy(saveLocationMode = key) }
     }
 }

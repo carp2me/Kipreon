@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
-val verName = "0.1.0.0-beta.1.0"
+val verName = "0.1.0.0-beta.2.0"
 
 base{
     archivesName = "kipreon-v${verName}"
@@ -28,7 +28,7 @@ android {
         applicationId = "com.carp2me.kipreon"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
+        versionCode = 2
         versionName = verName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
